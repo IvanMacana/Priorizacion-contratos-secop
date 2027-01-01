@@ -5,7 +5,7 @@
 **Herramientas:** Python · HTML · Claude Code
  
 
-**[Abrir el dashboard en el navegador](https://ivanmacana.github.io/priorizacion-contratos-secop/)**
+**[Abrir el dashboard en el navegador](https://ivanmacana.github.io/Priorizacion-contratos-secop/)**
 
  
 
