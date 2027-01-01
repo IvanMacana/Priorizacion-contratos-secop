@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contratos de transporte por revisar</title>
+<style>
+:root{color-scheme:light;--tinta:#17212b;--suave:#52606d;--linea:#d9dfe5;--fondo:#f4f6f8;--panel:#fff;--azul:#2a78d6;--enlace:#1b5cab}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+header,main{max-width:1360px;margin:0 auto;padding:0 24px}
+header{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:end;justify-content:space-between;padding-top:18px}
+h1{font-size:23px;line-height:1.2;margin:0}
+h2{font-size:18px;margin:0 0 4px}
+h3{font-size:15px;margin:0 0 8px}
+p{margin:0 0 8px;max-width:85ch}
+.suave{color:var(--suave);font-size:14px}
+label{display:block;font-size:13px;color:var(--suave)}
+select{font:inherit;padding:7px 10px;border:1px solid #9aa7b3;border-radius:6px;background:#fff;width:380px;max-width:100%}
+.resumen{display:grid;grid-template-columns:repeat(6,1fr);background:var(--panel);border:1px solid var(--linea);border-radius:8px;margin:14px 0 18px}
+.resumen div{padding:10px 14px;border-left:1px solid var(--linea)}
+.resumen div:first-child{border-left:0}
+.resumen dt{font-size:13px;color:var(--suave)}
+.resumen dd{margin:0;font-size:12.5px;color:var(--suave)}
+.resumen dd.num{font-size:23px;font-weight:600;line-height:1.25;color:var(--tinta)}
+dl{margin:0}
+section{background:var(--panel);border:1px solid var(--linea);border-radius:8px;padding:16px 18px;margin-bottom:18px}
+.marco{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--suave);border-bottom:1px solid #9aa7b3;padding:6px 10px 6px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--linea);padding:8px 10px 8px 0;vertical-align:top}
+.der{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.id{display:block;color:var(--suave);font-size:12.5px;white-space:nowrap}
+.objeto{min-width:230px}
+.objeto .texto{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px}
+.motivo{min-width:150px}
+.nivel{display:inline-block;padding:1px 9px;border-radius:4px;font-weight:600;font-size:13px;white-space:nowrap}
+.Alta{background:#f9dcdc;color:#8c1d1d}
+.Media{background:#fdebc8;color:#6b4400}
+.Baja{background:#e4e9ee;color:#36434f}
+.puntos{display:block;font-size:12.5px;color:var(--suave);white-space:nowrap}
+a{color:var(--enlace)}
+button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid #9aa7b3;border-radius:6px;background:#fff;color:var(--tinta);cursor:pointer}
+button:hover{background:var(--fondo)}
+:focus-visible{outline:3px solid #7fb0ea;outline-offset:2px}
+.pie{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px}
+details{margin:0 0 10px}
+summary{cursor:pointer;color:var(--enlace);font-size:14px}
+details p{margin:6px 0 0}
+.revisar{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:18px;align-items:start}
+.graficos{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow-y:auto}
+.graficos h3{font-size:14px;margin:14px 0 2px}
+.graficos h3:first-of-type{margin-top:0}
+.fila{display:grid;grid-template-columns:158px 1fr 52px;gap:8px;align-items:center;width:100%;text-align:left;padding:3px 4px;border:0;border-radius:4px;background:none;font-size:13px;line-height:1.25}
+.fila b,.mes b{font-weight:600;font-variant-numeric:tabular-nums}
+.fila b{text-align:right}
+.fila .pista{position:relative;display:block;height:13px;min-width:0}
+.fila .barra{display:block;height:13px;min-width:2px}
+.fila .marca{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--tinta)}
+.meses{display:flex;align-items:flex-end;gap:2px;height:138px}
+.mes{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;text-align:center;padding:0;border:0;border-radius:4px;background:none;font-size:11.5px;line-height:1.3}
+.mes i{display:block;background:var(--azul);border-radius:3px 3px 0 0;margin:0 2px}
+.mes span{border-top:1px solid #9aa7b3;color:var(--suave);padding-top:2px;height:32px}
+.mes:disabled{cursor:default;color:var(--suave)}
+.fila:hover:not(:disabled),.mes:hover:not(:disabled){background:#e8f0fa}
+[aria-pressed=true]{outline:2px solid var(--tinta);outline-offset:-1px}
+.con-filtro .fila:not([aria-pressed=true]) .barra,.con-filtro .mes:not([aria-pressed=true]) i{opacity:.35}
+.clave{font-size:12px;color:var(--suave);margin:2px 0 0}
+.clave i{display:inline-block;width:2px;height:12px;background:var(--tinta);vertical-align:-2px;margin:0 3px}
+#filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#e8f0fa;border:1px solid #9dc0ea;border-radius:8px;padding:8px 12px;margin-bottom:12px;position:sticky;top:8px;z-index:2}
+#filtros:empty{display:none}
+#globo{position:fixed;z-index:9;pointer-events:none;background:var(--tinta);color:#fff;font-size:13px;line-height:1.4;padding:7px 10px;border-radius:6px;max-width:270px}
+.ver{border:0;background:none;padding:0;color:var(--enlace);font-size:13px;text-decoration:underline}
+.texto.todo{-webkit-line-clamp:none!important}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:14px 0 20px}
+.pista{background:#e8edf2;border-radius:4px}
+.barra{background:var(--azul);border-radius:0 4px 4px 0}
+.dos td{vertical-align:middle}
+.dos td:first-child{min-width:140px}
+#notas li{margin-bottom:5px;max-width:95ch}
+#notas ul{padding-left:20px;margin:0 0 14px}
+th.der{white-space:normal}
+@media(max-width:1240px){.revisar{grid-template-columns:minmax(0,1fr) 350px;gap:14px}.fila{grid-template-columns:128px 1fr 50px}#lista td.der{white-space:normal}.mes span{font-size:10px}.objeto{min-width:190px}.motivo{min-width:125px}#lista,.graficos{padding:14px}}
+@media(max-width:920px){.dos,.revisar{grid-template-columns:minmax(0,1fr)}.graficos{position:static;max-height:none;order:-1}}
+@media(max-width:1000px){.resumen{grid-template-columns:repeat(3,1fr)}.resumen div:nth-child(4){border-left:0}}
+@media(max-width:560px){header,main{padding-left:14px;padding-right:14px}.resumen{grid-template-columns:repeat(2,1fr)}.resumen div{border-left:0}}
+@media print{select,button{display:none}section{break-inside:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Contratos de transporte por revisar</h1>
+    <div class="suave">Fecha de corte: <strong id="corte"></strong>. Los días para vencer se cuentan desde esa fecha.</div>
+  </div>
+  <div>
+    <label for="entidad">Entidad</label>
+    <select id="entidad"></select>
+  </div>
+</header>
+<main>
+  <dl class="resumen" id="resumen"></dl>
+
+  <div class="revisar">
+    <section id="lista" aria-label="Contratos por revisar">
+      <div id="filtros" role="status"></div>
+      <div id="bloque-ya">
+        <h2 id="t-ya"></h2>
+        <div id="m-ya"></div>
+        <div id="tabla-ya"></div>
+      </div>
+      <div id="bloque-lista">
+        <h2 id="t-lista" style="margin-top:22px"></h2>
+        <div id="m-lista"></div>
+        <div id="tabla-lista"></div>
+      </div>
+      <p class="suave" style="margin-top:12px">SECOP pide marcar “No soy un robot” antes de abrir un proceso. Si la página se ve casi vacía, busca esa casilla arriba.</p>
+    </section>
+    <section class="graficos" id="graficos" aria-label="Gráficos">
+      <p class="suave">Haz clic en una barra para filtrar la lista de contratos vigentes. Otro clic quita el filtro.</p>
+      <h3>Contratos vigentes por grupo</h3><div id="g-grupo"></div>
+      <h3>Cuándo vencen los contratos vigentes</h3><div id="g-mes" class="meses"></div>
+      <h3>% con prórroga registrada, por tipo</h3><div id="g-tipo"></div>
+      <h3>% con prórroga registrada, por valor</h3><div id="g-rango"></div>
+      <p class="clave" id="clave"></p>
+    </section>
+  </div>
+  <div id="globo" hidden></div>
+
+  <section aria-labelledby="t-donde">
+    <h2 id="t-donde">Dónde se concentran las prórrogas</h2>
+    <div id="m-donde"></div>
+    <div class="dos">
+      <div><h3>Detalle por tipo</h3><div id="por-tipo"></div></div>
+      <div><h3>Detalle por valor</h3><div id="por-rango"></div></div>
+    </div>
+    <h3>Qué es más frecuente en los contratos prorrogados</h3>
+    <div id="caracteristicas"></div>
+  </section>
+
+  <section aria-labelledby="t-verificar">
+    <h2 id="t-verificar"></h2>
+    <div id="m-verificar"></div>
+    <div id="tabla-verificar"></div>
+  </section>
+
+  <section id="notas" aria-labelledby="t-notas">
+    <h2 id="t-notas">Notas</h2>
+    <h3>Fuente</h3>
+    <ul>
+      <li>SECOP II - Contratos Electrónicos, datos.gov.co, conjunto jbjy-vk9h. Sector Transporte; contratos de obra, interventoría y consultoría.</li>
+      <li>Los porcentajes con prórroga registrada se calculan con todos los contratos de la entidad, también los terminados. La lista solo muestra los vigentes.</li>
+      <li>No se usan datos personales ni datos de pagos. Los pagos no son confiables en la fuente.</li>
+    </ul>
+    <h3>Definiciones</h3>
+    <ul>
+      <li><strong>Contrato prorrogado:</strong> tiene más de 0 días adicionados.</li>
+      <li><strong>Contrato vigente:</strong> figura En ejecución, Modificado o Suspendido, y su fecha de fin es igual o posterior a la fecha de corte.</li>
+      <li><strong>Verificar ya:</strong> contrato vigente que vence en 7 días o menos.</li>
+      <li><strong>Registro por verificar:</strong> figura en uno de esos tres estados, pero su fecha de fin ya pasó o está vacía.</li>
+      <li><strong>Estados aparte:</strong> Aprobado, En aprobación y enviado Proveedor. No entran en el porcentaje de prorrogados. <span id="n-aparte"></span></li>
+    </ul>
+    <h3>Cómo se calcula la prioridad</h3>
+    <ul>
+      <li>Vence en 30 días o menos: 30 puntos. Vence en 31 a 90 días: 20 puntos.</li>
+      <li>Interventoría: 25 puntos. Consultoría: 20. Obra: 15.</li>
+      <li>Ya tuvo una prórroga: 15 puntos. Está suspendido: 15 puntos. Está en el 25 % más costoso de los vigentes de su entidad: 15 puntos.</li>
+      <li>Alta: 60 puntos o más. Media: 35 a 59. Baja: menos de 35. En los empates va primero el que vence antes y luego el de mayor valor.</li>
+      <li>Los puntos son un criterio inicial definido por juicio. No son una probabilidad de prórroga.</li>
+      <li>Destacar 20 contratos es un supuesto que no se ha validado con una entidad.</li>
+    </ul>
+    <h3>Limitaciones</h3>
+    <ul>
+      <li>Los datos los registra cada entidad y pueden tener errores o retrasos.</li>
+      <li>Una prórroga no implica mala gestión: puede deberse al clima, a trámites prediales o a cambios de alcance.</li>
+      <li>Que una característica sea frecuente entre los prorrogados no significa que cause la prórroga.</li>
+      <li>Casi no hay prórrogas registradas en contratos terminados o cerrados. El porcentaje muestra lo registrado y puede no ser la tasa real.</li>
+      <li>No se pudo confirmar del todo si la fecha de fin ya incluye los días adicionados. Los indicios apuntan a que sí, pero los días para vencer pueden tener error.</li>
+      <li>En los contratos suspendidos, la fecha de fin podría cambiar al reanudarse.</li>
+      <li>No se compara por departamento: el <span id="n-bogota"></span> de los contratos del sector y todos los de INVÍAS figuran en Bogotá, aunque haya obras en otras regiones.</li>
+    </ul>
+  </section>
+</main>
+<script>
+const D = /*DATOS*/null;
+const $ = id => document.getElementById(id);
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const esc = t => String(t).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const num = (n, d = 0) => {
+  const [e, f] = Math.abs(n).toFixed(d).split(".");
+  return (n < 0 ? "-" : "") + e.replace(/\B(?=(\d{3})+$)/g, ".") + (f && +f ? "," + f : "");
+};
+const pct = (a, b) => b ? num(100 * a / b, 1) + " %" : "sin datos";
+const cuantos = (n, uno, varios) => num(n) + " " + (n === 1 ? uno : varios);
+const nombre = e => e === "INVIAS" ? "INVÍAS" : e;
+const fecha = f => { const [a, m, d] = f.split("-"); return +d + " de " + MESES[m - 1] + " de " + a; };
+const valor = v => {
+  if (!v) return "$0";
+  if (v < 1e6) return "$" + num(v);
+  const m = v / 1e6;
+  return m >= 1000 ? "$" + num(m / 1000, m < 1e5 ? 1 : 0) + " mil millones" : "$" + num(m, m < 10 ? 1 : 0) + " millones";
+};
+const valorFila = v => v ? valor(v) : "Sin valor registrado";
+
+function apoyo(titular, accion, significa, limite) {
+  return `<p><strong>${titular}</strong> ${accion}</p>
+    <details><summary>Qué significa y qué no se puede concluir</summary><p>${significa}</p><p>${limite}</p></details>`;
+}
+
+const objeto = c => `<span class="texto">${esc(c.objeto)}</span>` +
+  (c.objeto.length > 75 ? '<button type="button" class="ver" aria-expanded="false">Ver objeto completo</button> · ' : "");
+document.addEventListener("click", ev => {
+  const b = ev.target.closest(".ver");
+  if (!b) return;
+  const abierto = b.previousElementSibling.classList.toggle("todo");
+  b.textContent = abierto ? "Ver menos" : "Ver objeto completo";
+  b.setAttribute("aria-expanded", abierto);
+});
+
+const COL = {
+  prioridad: ["Prioridad", c => `<span class="nivel ${c.prioridad}">${c.prioridad}</span><span class="puntos">${c.puntaje} puntos</span>`],
+  motivo: ["Motivo", c => esc(c.motivo[0].toUpperCase() + c.motivo.slice(1)), "motivo"],
+  objeto: ["Contrato y objeto", c => `<span class="id">${esc(c.id)}</span>${objeto(c)}`, "objeto"],
+  contrato: ["Contrato y objeto", c => `<span class="id">${esc(c.id)} · <strong>${esc(c.tipo)}</strong></span>${objeto(c)} ${COL.enlace[1](c)}`, "objeto"],
+  tipo: ["Tipo", c => esc(c.tipo)],
+  estado: ["Estado registrado", c => esc(c.estado)],
+  dias: ["Días para vencer", c => c.dias, "der"],
+  fin: ["Fecha de fin", c => c.fin.split("-").reverse().join("/"), "der"],
+  vencido: ["Días vencido", c => num(-c.dias), "der"],
+  valor: ["Valor", c => valorFila(c.valor), "der"],
+  enlace: ["Proceso", c => `<a href="${esc(c.url)}" target="_blank" rel="noopener">Ver en SECOP</a>`],
+};
+
+function tabla(donde, lista, columnas, inicio, paso) {
+  let visibles = Math.min(inicio, lista.length);
+  const pintar = () => {
+    if (!lista.length) { $(donde).innerHTML = '<p class="suave">No hay contratos en este grupo.</p>'; return; }
+    const cab = columnas.map(k => `<th scope="col" class="${COL[k][2] === "der" ? "der" : ""}">${COL[k][0]}</th>`).join("");
+    const cuerpo = lista.slice(0, visibles).map(c =>
+      "<tr>" + columnas.map(k => `<td class="${COL[k][2] || ""}">${COL[k][1](c)}</td>`).join("") + "</tr>").join("");
+    const faltan = lista.length - visibles;
+    $(donde).innerHTML = `<div class="marco"><table><thead><tr>${cab}</tr></thead><tbody>${cuerpo}</tbody></table></div>
+      <div class="pie"><span class="suave">Se muestran ${num(visibles)} de ${num(lista.length)}.</span>
+      ${faltan ? `<button type="button" class="mas">Mostrar ${num(Math.min(paso, faltan))} más</button>` : ""}
+      ${visibles > inicio ? '<button type="button" class="menos">Mostrar menos</button>' : ""}</div>`;
+    const mas = $(donde).querySelector(".mas"), menos = $(donde).querySelector(".menos");
+    if (mas) mas.onclick = () => { visibles += Math.min(paso, faltan); pintar(); ($(donde).querySelector(".mas") || $(donde).querySelector(".menos")).focus({preventScroll: true}); };
+    if (menos) menos.onclick = () => { visibles = inicio; pintar(); $(donde).scrollIntoView({block: "nearest"}); };
+  };
+  pintar();
+}
+
+function detalle(donde, filas, sector) {
+  $(donde).innerHTML = `<div class="marco"><table><thead><tr><th scope="col">Grupo</th>
+    <th scope="col" class="der">Prorrogados</th><th scope="col" class="der">Mediana de días</th><th scope="col" class="der">Sector</th></tr></thead><tbody>` +
+    filas.map((f, i) => f.n ? `<tr><td>${esc(f.nombre)}</td>
+      <td class="der"><strong>${pct(f.prorrogados, f.n)}</strong><span class="id">${num(f.prorrogados)} de ${num(f.n)}</span></td>
+      <td class="der">${f.mediana === null ? "–" : num(f.mediana, 1)}</td>
+      <td class="der">${pct(sector[i].prorrogados, sector[i].n)}</td></tr>` : "").join("") + "</tbody></table></div>";
+}
+
+const GRUPOS = [["Verificar ya", "#1b5cab"], ["Alta", "#b83232"], ["Media", "#c98a00"], ["Baja", "#7b8794"]];
+const TITULO = {grupo: "Grupo", mes: "Vence en", tipo: "Tipo", rango: "Valor"};
+const NOTA = {"Verificar ya": "Vencen en 7 días o menos.", Alta: "60 puntos o más. Vencen en más de 7 días.", Media: "35 a 59 puntos. Vencen en más de 7 días.", Baja: "Menos de 35 puntos. Vencen en más de 7 días."};
+let actual, vigentes, filtros = {};
+
+// Cada contrato vigente recibe la clave con la que lo filtra cada gráfico.
+function claves(e) {
+  const [a0, m0] = D.corte.split("-").map(Number);
+  return [...e.lista_ya, ...e.lista].map(c => {
+    const [a, m] = c.fin.split("-").map(Number), k = (a - a0) * 12 + m - m0;
+    return {...c, grupo: c.dias <= 7 ? "Verificar ya" : c.prioridad, mes: k < 12 ? c.fin.slice(0, 7) : "despues"};
+  });
+}
+const cumple = c => Object.keys(filtros).every(k => c[k] === filtros[k]);
+const suma = l => l.reduce((s, c) => s + c.valor, 0);
+const mesLargo = k => k === "despues" ? "más adelante" : MESES[+k.slice(5) - 1] + " de " + k.slice(0, 4);
+const nombreFiltro = (campo, k) => campo === "mes" ? mesLargo(k) : k;
+const aviso = (campo, k) => filtros[campo] === k ? "Clic para quitar el filtro." : "Clic para ver estos contratos en la lista.";
+
+function boton(clase, campo, k, texto, dentro, hay) {
+  return `<button type="button" class="${clase}" data-campo="${campo}" data-k="${esc(k)}" data-texto="${esc(texto)}" aria-pressed="${filtros[campo] === k}"
+    aria-label="${esc((campo === "mes" ? mesLargo(k) : k) + ". " + texto)}" ${hay ? "" : "disabled"}>${dentro}</button>`;
+}
+
+function graficos() {
+  const e = D.entidades[actual], de = (campo, k) => vigentes.filter(c => c[campo] === k);
+  $("graficos").classList.toggle("con-filtro", Object.keys(filtros).length > 0);
+
+  const tope = Math.max(1, ...GRUPOS.map(([g]) => de("grupo", g).length));
+  $("g-grupo").innerHTML = GRUPOS.map(([g, color]) => {
+    const l = de("grupo", g);
+    return boton("fila", "grupo", g, `${cuantos(l.length, "contrato", "contratos")} (${pct(l.length, vigentes.length)}), ${valor(suma(l))}. ${NOTA[g]} ${l.length ? aviso("grupo", g) : ""}`,
+      `<span>${g}</span><span class="pista"><span class="barra" style="width:${100 * l.length / tope}%;background:${color}"></span></span><b>${num(l.length)}</b>`, l.length);
+  }).join("");
+
+  const [a0, m0] = D.corte.split("-").map(Number), meses = [];
+  for (let i = 0; i < 12; i++) { const n = m0 - 1 + i; meses.push(a0 + Math.floor(n / 12) + "-" + String(n % 12 + 1).padStart(2, "0")); }
+  meses.push("despues");
+  const alto = Math.max(1, ...meses.map(k => de("mes", k).length));
+  $("g-mes").innerHTML = meses.map((k, i) => {
+    const l = de("mes", k), ya = l.filter(c => c.dias <= 7).length;
+    const rotulo = k === "despues" ? "más tarde" : MESES[+k.slice(5) - 1].slice(0, 3) + (i === 0 || k.endsWith("-01") ? "<br>" + k.slice(0, 4) : "");
+    return boton("mes", "mes", k, `${cuantos(l.length, "contrato vence", "contratos vencen")}, ${valor(suma(l))}. ${ya ? num(ya) + " en 7 días o menos. " : ""}${l.length ? aviso("mes", k) : ""}`,
+      `<b>${l.length ? num(l.length) : "0"}</b><i style="height:${l.length ? Math.max(2, 88 * l.length / alto) : 0}px"></i><span>${rotulo}</span>`, l.length);
+  }).join("");
+
+  let hayPocos = false;
+  for (const [id, campo, filas, sector] of [["g-tipo", "tipo", e.tipo, D.sector.tipo], ["g-rango", "rango", e.rango, D.sector.rango]]) {
+    $(id).innerHTML = filas.map((f, i) => {
+      if (!f.n) return "";
+      const v = de(campo, f.nombre).length, s = sector[i], pocos = f.n < 30;
+      hayPocos = hayPocos || pocos;
+      return boton("fila", campo, f.nombre,
+        `${num(f.prorrogados)} de ${num(f.n)} contratos con prórroga registrada (${pct(f.prorrogados, f.n)}). Sector: ${pct(s.prorrogados, s.n)}. ` +
+        (f.mediana === null ? "" : `Mediana: ${num(f.mediana, 1)} días. `) + (v ? `${cuantos(v, "está vigente", "están vigentes")}. ${aviso(campo, f.nombre)}` : "Ninguno está vigente."),
+        `<span>${esc(f.nombre.replace(/^Más de (?=.* a )/, ""))}${pocos ? " *" : ""}</span><span class="pista"><span class="barra" style="width:${100 * f.prorrogados / f.n}%"></span><span class="marca" style="left:${100 * s.prorrogados / s.n}%"></span></span><b>${pct(f.prorrogados, f.n)}</b>`, v);
+    }).join("") || '<p class="suave">Sin datos.</p>';
+  }
+  $("clave").innerHTML = "<i></i>Porcentaje del sector. Las barras van de 0 a 100 %." + (hayPocos ? " * Menos de 30 contratos: tómalo con cautela." : "");
+}
+
+function listas() {
+  const e = D.entidades[actual], hay = Object.keys(filtros).length > 0;
+  const lista = vigentes.filter(cumple), ya = lista.filter(c => c.dias <= 7), resto = lista.filter(c => c.dias > 7);
+  $("filtros").innerHTML = !hay ? "" : `<strong>${num(lista.length)} de ${cuantos(vigentes.length, "vigente", "vigentes")}</strong>` +
+    Object.keys(filtros).map(k => `<button type="button" data-quitar="${k}" aria-label="Quitar filtro ${TITULO[k]}: ${esc(nombreFiltro(k, filtros[k]))}">${TITULO[k]}: ${esc(nombreFiltro(k, filtros[k]))} ✕</button>`).join("") +
+    '<button type="button" data-quitar="todo">Quitar filtros</button>';
+  $("m-ya").hidden = $("m-lista").hidden = hay;
+  $("bloque-ya").hidden = !ya.length && (hay || !vigentes.length);
+  $("bloque-lista").hidden = hay && !resto.length && lista.length > 0;
+  $("t-ya").textContent = `Verificar ya: ${cuantos(ya.length, "contrato vence", "contratos vencen")} en 7 días o menos`;
+  $("t-lista").textContent = "Contratos con señales de atraso" + (hay ? `: ${num(resto.length)}` : "");
+  const cols = ["prioridad", "motivo", "contrato", "dias", "valor"];
+  tabla("tabla-ya", ya, cols, 5, 20);
+  tabla("tabla-lista", resto, cols, 20, 20);
+  if (!vigentes.length) $("tabla-lista").innerHTML = '<p class="suave">Esta entidad no tiene contratos vigentes en la fecha de corte.</p>';
+  else if (!lista.length) $("tabla-lista").innerHTML = '<p class="suave">Ningún contrato cumple todos los filtros. Quita alguno para ver más.</p>';
+}
+
+function filtrar(campo, k) {
+  if (campo === "todo") filtros = {};
+  else if (k === undefined || filtros[campo] === k) delete filtros[campo];
+  else filtros[campo] = k;
+  $("globo").hidden = true;
+  graficos();
+  listas();
+}
+$("filtros").addEventListener("click", ev => { const b = ev.target.closest("[data-quitar]"); if (b) filtrar(b.dataset.quitar); });
+$("graficos").addEventListener("click", ev => {
+  const b = ev.target.closest("[data-campo]");
+  if (!b) return;
+  const {campo, k} = b.dataset;
+  filtrar(campo, k);
+  $("graficos").querySelector(`[data-campo="${campo}"][data-k="${CSS.escape(k)}"]`).focus({preventScroll: true});
+  const arriba = $("lista").getBoundingClientRect().top;
+  if (arriba < 0 || arriba > innerHeight * .6) $("lista").scrollIntoView();
+});
+
+// Detalle al pasar el cursor o al llegar con el teclado.
+function globo(b, x, y) {
+  const g = $("globo");
+  g.innerHTML = `<strong>${esc(b.dataset.campo === "mes" ? mesLargo(b.dataset.k) : b.dataset.k)}</strong><br>${esc(b.dataset.texto)}`;
+  g.hidden = false;
+  g.style.left = Math.max(6, Math.min(x + 14, innerWidth - g.offsetWidth - 6)) + "px";
+  g.style.top = (y + 18 + g.offsetHeight > innerHeight ? Math.max(6, y - g.offsetHeight - 10) : y + 18) + "px";
+}
+$("graficos").addEventListener("mousemove", ev => { const b = ev.target.closest("[data-campo]"); if (b) globo(b, ev.clientX, ev.clientY); else $("globo").hidden = true; });
+$("graficos").addEventListener("mouseleave", () => { $("globo").hidden = true; });
+$("graficos").addEventListener("focusin", ev => { const b = ev.target.closest("[data-campo]"); if (b && b.matches(":focus-visible")) { const r = b.getBoundingClientRect(); globo(b, r.left, r.bottom - 14); } });
+$("graficos").addEventListener("focusout", () => { $("globo").hidden = true; });
+addEventListener("scroll", () => { $("globo").hidden = true; }, {passive: true});
+
+function mostrar(ent) {
+  actual = ent; filtros = {}; vigentes = claves(D.entidades[ent]);
+  const e = D.entidades[ent], n = esc(nombre(ent)), t = e.total;
+  const activos = e.vigentes.n + e.por_verificar.n, alta = e.prioridades.Alta;
+
+  $("resumen").innerHTML = [
+    ["Contratos vigentes", num(e.vigentes.n), valor(e.vigentes.valor)],
+    ["Verificar ya", num(e.ya.n), "Vencen en 7 días o menos. " + valor(e.ya.valor)],
+    ["Prioridad alta", num(alta.n), "Sin contar “verificar ya”. " + valor(alta.valor)],
+    ["Con prórroga registrada", pct(t.prorrogados, t.n), `${num(t.prorrogados)} de ${num(t.n)} contratos`],
+    ["Mediana de días adicionados", t.mediana === null ? "–" : num(t.mediana, 1), "Solo entre los prorrogados"],
+    ["Registros por verificar", num(e.por_verificar.n), "Con la fecha de fin vencida"],
+  ].map(([a, b, c]) => `<div><dt>${a}</dt><dd class="num">${b}</dd><dd>${c}</dd></div>`).join("");
+
+  $("m-ya").innerHTML = !e.ya.n ? "" : apoyo(
+    `Son el ${pct(e.ya.n, e.vigentes.n)} de los vigentes de ${n}` +
+      (e.ya_dia.n > 1 ? `, y ${num(e.ya_dia.n)} vencen el ${fecha(e.ya_dia.fecha)}.` : "."),
+    "Confirma cuáles terminan, cuáles se prorrogan y cuáles ya tienen el trámite listo.",
+    (e.ya.n > 1 ? "Hay varias decisiones juntas y queda poco margen para prevenir. " : "Queda poco margen para prevenir. ") +
+      "Para el próximo año, conviene empezar esta revisión con meses de anticipación.",
+    "No se puede concluir que se vayan a prorrogar ni que esto pase todos los años: los datos muestran un solo corte.");
+
+  const dest = Math.min(20, e.lista.length);
+  $("m-lista").innerHTML = (e.lista.length ? `<p>${e.lista.length === 1 ? "Hay 1 contrato vigente que vence" : (dest < e.lista.length ? `Primero, los ${dest} con mayor puntaje de ${num(e.lista.length)}` : `Hay ${num(dest)}`) + " contratos vigentes que vencen"} en más de 7 días: ${num(alta.n)} en prioridad alta, ${num(e.prioridades.Media.n)} en media y ${num(e.prioridades.Baja.n)} en baja. No son necesariamente los de mayor valor.</p>` : "") +
+    (e.por_verificar.n ? `<p><strong>Esta lista no está completa:</strong> ${e.por_verificar.n === 1 ? "falta 1 registro por verificar, que está" : `faltan ${num(e.por_verificar.n)} registros por verificar, que están`} en <a href="#t-verificar">una tabla aparte</a>.</p>` : "");
+  graficos();
+  listas();
+
+  const [inter, , obra] = e.tipo;
+  let titular = `En ${n} se registran prórrogas en el ${pct(t.prorrogados, t.n)} de los contratos.`, accion = "";
+  let significa = "El tipo y el valor del contrato ayudan a decidir dónde mirar primero.";
+  const pocos = [inter, obra].some(x => x.n < 30);
+  if (!pocos) {
+    const mas = inter.prorrogados / inter.n > obra.prorrogados / obra.n;
+    const cifras = `${pct(inter.prorrogados, inter.n)} frente a ${pct(obra.prorrogados, obra.n)}.`;
+    titular = mas ? `Las interventorías tienen más prórrogas registradas que las obras: ${cifras}`
+      : `Las interventorías no tienen más prórrogas registradas que las obras: ${cifras}`;
+    if (mas) {
+      accion = "Revisa cada interventoría junto con la obra que vigila.";
+      significa += " Es posible que la interventoría se prorrogue porque la obra se alargó, pero es una hipótesis que estos datos no comprueban.";
+    }
+  }
+  $("m-donde").innerHTML = !t.n ? '<p class="suave">No hay contratos para calcular el porcentaje de prorrogados.</p>' :
+    apoyo(titular, accion, significa, "No se puede concluir que el tipo cause la prórroga, que haya mala gestión ni que esta sea la tasa real.") +
+    (pocos ? '<p class="suave">Esta entidad tiene menos de 30 interventorías o menos de 30 obras. Toma la comparación por tipo con cautela.</p>' : "");
+  detalle("por-tipo", e.tipo, D.sector.tipo);
+  detalle("por-rango", e.rango, D.sector.rango);
+
+  const no = t.n - t.prorrogados;
+  $("caracteristicas").innerHTML = !t.prorrogados || !no ? '<p class="suave">No hay suficientes contratos para comparar.</p>' :
+    `<div class="marco"><table><thead><tr><th scope="col">Característica</th><th scope="col" class="der">Entre los ${num(t.prorrogados)} prorrogados</th>
+     <th scope="col" class="der">Entre los ${num(no)} no prorrogados</th></tr></thead><tbody>` +
+    e.caracteristicas.map(c => `<tr><td>${c.nombre}</td><td class="der">${pct(c.si, t.prorrogados)}</td><td class="der">${pct(c.no, no)}</td></tr>`).join("") +
+    "</tbody></table></div>" + (t.prorrogados < 30 ? '<p class="suave">Hay menos de 30 contratos prorrogados. Toma estos porcentajes con cautela.</p>' : "");
+
+  const pv = e.por_verificar.n;
+  $("t-verificar").textContent = `Registros por verificar: ${num(pv)}`;
+  $("m-verificar").innerHTML = !pv ? "" : apoyo(
+    `${num(pv)} de ${cuantos(activos, "contrato que figura activo", "contratos que figuran activos")} (${pct(pv, activos)}) ${pv === 1 ? "tiene" : "tienen"} la fecha de fin vencida` +
+      (e.vencidos_un_anio ? `, y ${num(e.vencidos_un_anio)} ${e.vencidos_un_anio === 1 ? "lleva" : "llevan"} más de un año así.` : "."),
+    "Pide a los supervisores que confirmen el estado real, empezando por los de mayor valor.",
+    "El registro no permite saber con certeza qué contratos siguen en marcha.",
+    "No se puede concluir que estén atrasados: puede ser solo falta de actualización.");
+  tabla("tabla-verificar", e.lista_verificar, ["objeto", "tipo", "estado", "fin", "vencido", "valor", "enlace"], 10, 50);
+
+  $("n-aparte").textContent = `En esta entidad son ${num(e.aparte)}.`;
+}
+
+$("corte").textContent = fecha(D.corte);
+$("n-bogota").textContent = pct(D.en_bogota, D.sector.total.n);
+const opciones = con => Object.keys(D.entidades).filter(k => D.entidades[k].vigentes.n > 0 === con).map(k =>
+  `<option value="${esc(k)}">${esc(nombre(k))}${con ? ` (${cuantos(D.entidades[k].vigentes.n, "vigente", "vigentes")})` : ""}</option>`).join("");
+$("entidad").innerHTML = `<optgroup label="Con contratos vigentes">${opciones(true)}</optgroup><optgroup label="Sin contratos vigentes">${opciones(false)}</optgroup>`;
+$("entidad").value = D.inicial;
+$("entidad").onchange = ev => mostrar(ev.target.value);
+mostrar($("entidad").value);
+</script>
+</body>
+</html>
