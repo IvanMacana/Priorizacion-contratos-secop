@@ -18,6 +18,19 @@ Las entidades de transporte manejan muchos contratos de obra, interventoría y c
 1. **Datos (Python):** descarga desde la API de datos abiertos, limpieza y clasificación de los contratos.
 2. **Puntaje de 0 a 100:** combina cercanía al vencimiento, tipo de contrato, prórrogas previas, suspensión y valor.
 3. **Dashboard (HTML):** un solo archivo que funciona sin internet, con filtro para 56 entidades y cuatro gráficos que filtran la lista.
+
+## Cómo ejecutarlo
+
+Necesitas Python 3 y pandas.
+
+```
+pip install pandas
+python scripts/1_descargar.py
+python scripts/2_preparar.py
+python scripts/3_dashboard.py
+```
+
+El resultado queda en `salida/dashboard.html`. Las cifras cambian según la fecha de descarga; las de este README tienen corte al 29 de diciembre de 2026.
  
 ## Hallazgos
  
