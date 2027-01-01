@@ -7,7 +7,7 @@
 
 **[Abrir el dashboard en el navegador](https://ivanmacana.github.io/Priorizacion-contratos-secop/)**
 
-<!-- ![Vista del dashboard](dashboard.png)-->
+![Vista del dashboard](dashboard.png)
  
 ## El problema
  
