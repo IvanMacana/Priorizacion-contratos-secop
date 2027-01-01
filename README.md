@@ -4,13 +4,11 @@
  
 **Herramientas:** Python · HTML · Claude Code
  
-<!-- Cuando actives GitHub Pages, cambia TU-USUARIO y saca esta línea del comentario:
-**[Abrir el dashboard en el navegador](https://TU-USUARIO.github.io/priorizacion-contratos-secop/)**
--->
+
+**[Abrir el dashboard en el navegador](https://ivanmacana.github.io/priorizacion-contratos-secop/)**
+
  
-<!-- Cuando subas la captura, saca esta línea del comentario:
-![Vista del dashboard](imagenes/dashboard.png)
--->
+
  
 ## El problema
  
